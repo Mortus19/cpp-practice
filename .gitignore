@@ -1,0 +1,46 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+CMakeUserPresets.json
+compile_commands.json
+Testing/
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.lib
+*.exe
+
+# IDE
+.idea/
+.vscode/
+.cache/
+
+# Profiling and coverage
+*.profraw
+*.profdata
+*.gcno
+*.gcda
+perf.data*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*.tmp
