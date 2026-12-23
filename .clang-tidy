@@ -1,7 +1,17 @@
+# Naming inspired by the C++ standard library API; additional checks
+# for correctness, resource ownership, modern C++ and performance.
 Checks: >
   -*,
-  clang-analyzer-*,
+  readability-identifier-naming,
+  readability-braces-around-statements,
+  readability-redundant-control-flow,
+  google-build-using-namespace,
+  google-explicit-constructor,
+  google-readability-casting,
+  google-readability-avoid-underscore-in-googletest-name,
+  misc-definitions-in-headers,
   bugprone-*,
+  clang-analyzer-*,
   performance-*,
   modernize-use-nullptr,
   modernize-use-override,
@@ -12,11 +22,56 @@ Checks: >
   cppcoreguidelines-pro-type-member-init,
   cppcoreguidelines-virtual-class-destructor,
   cppcoreguidelines-slicing,
-  readability-braces-around-statements,
-  readability-redundant-control-flow,
-  -bugprone-easily-swappable-parameters
+  -bugprone-easily-swappable-parameters,
+  -readability-magic-numbers,
+  -readability-uppercase-literal-suffix
 
 WarningsAsErrors: ''
 HeaderFilterRegex: '.*'
 SystemHeaders: false
 FormatStyle: file
+
+CheckOptions:
+  # Public API naming, modelled on std::vector, std::string, std::same_as.
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.ConceptCase: lower_case
+  readability-identifier-naming.TypeAliasCase: lower_case
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.MethodCase: lower_case
+
+  # Preserve the already agreed StreamWC public API and GoogleTest fixtures.
+  readability-identifier-naming.ClassIgnoredRegexp: '^(Counter|[A-Z][A-Za-z0-9]*(Test|Fixture))$'
+  readability-identifier-naming.StructIgnoredRegexp: '^Counts$'
+
+  # Local names and data members.
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.PublicMemberCase: lower_case
+  readability-identifier-naming.PrivateMemberCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: '_'
+  readability-identifier-naming.ProtectedMemberCase: lower_case
+  readability-identifier-naming.ProtectedMemberSuffix: '_'
+  readability-identifier-naming.ClassMemberCase: lower_case
+  readability-identifier-naming.ClassMemberIgnoredRegexp: '^[a-z][a-z0-9_]*_$'
+
+  # Constants and enumerators.
+  readability-identifier-naming.GlobalConstantCase: lower_case
+  readability-identifier-naming.StaticConstantCase: lower_case
+  readability-identifier-naming.ClassConstantCase: lower_case
+  readability-identifier-naming.LocalConstantCase: lower_case
+  readability-identifier-naming.EnumConstantCase: lower_case
+
+  # Conventional template parameter names: T, Allocator, N, etc.
+  readability-identifier-naming.TypeTemplateParameterCase: CamelCase
+  readability-identifier-naming.TemplateTemplateParameterCase: CamelCase
+  readability-identifier-naming.ValueTemplateParameterCase: lower_case
+  readability-identifier-naming.ValueTemplateParameterIgnoredRegexp: '^[A-Z][A-Za-z0-9]*$'
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+
+  readability-braces-around-statements.ShortStatementLines: '0'
