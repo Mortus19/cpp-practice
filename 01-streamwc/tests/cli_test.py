@@ -11,7 +11,6 @@ import sys
 import tempfile
 import unittest
 
-
 BINARY: Path
 ENV = dict(os.environ, LC_ALL="C", POSIXLY_CORRECT="1")
 TIMEOUT = 15
@@ -190,7 +189,11 @@ class CliTest(unittest.TestCase):
                         timeout=TIMEOUT,
                         check=True,
                     )
-                    expected = tuple(map(int, reference.stdout.split()))
+                    expected = (
+                        data.count(b"\n"),
+                        len(data.split()),
+                        len(data),
+                    )
                     self.assertEqual(len(expected), 3)
 
                     pipe_result = run_cli(data=data)

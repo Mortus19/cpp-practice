@@ -1,4 +1,4 @@
-#include "Counter.h"
+#include "counter.h"
 
 #include <array>
 #include <cstddef>
@@ -42,7 +42,7 @@ constexpr std::array k_samples{
     sample{"HighBytesAndNul", std::string_view{"\x80\xFF\0\xA0", 4}, {0, 1, 4}},
 };
 
-void expect_counts(const streamwc::Counter& counter, expected expected) {
+void expect_counts(const streamwc::counter& counter, expected expected) {
     const auto actual = counter.counts();
     EXPECT_EQ(actual[0], expected.lines);
     EXPECT_EQ(actual[1], expected.words);
@@ -53,7 +53,7 @@ class CounterSampleTest : public ::testing::TestWithParam<sample> {};
 
 TEST_P(CounterSampleTest, WholeChunk) {
     const auto& sample = GetParam();
-    streamwc::Counter counter;
+    streamwc::counter counter;
     counter.consume(sample.input);
     expect_counts(counter, sample.expect);
 }
@@ -62,7 +62,7 @@ TEST_P(CounterSampleTest, EveryTwoWaySplit) {
     const auto& sample = GetParam();
     for (std::size_t split = 0; split <= sample.input.size(); ++split) {
         SCOPED_TRACE(::testing::Message() << "split = " << split);
-        streamwc::Counter counter;
+        streamwc::counter counter;
         counter.consume(sample.input.substr(0, split));
         counter.consume(sample.input.substr(split));
         expect_counts(counter, sample.expect);
@@ -71,7 +71,7 @@ TEST_P(CounterSampleTest, EveryTwoWaySplit) {
 
 TEST_P(CounterSampleTest, ByteByByte) {
     const auto& sample = GetParam();
-    streamwc::Counter counter;
+    streamwc::counter counter;
 
     for (std::size_t i = 0; i < sample.input.size(); ++i) {
         counter.consume(sample.input.substr(i, 1));
@@ -82,7 +82,7 @@ TEST_P(CounterSampleTest, ByteByByte) {
 
 TEST_P(CounterSampleTest, EmptyChunksBetweenBytes) {
     const auto& sample = GetParam();
-    streamwc::Counter counter;
+    streamwc::counter counter;
 
     counter.consume(std::string_view{});
     for (std::size_t i = 0; i < sample.input.size(); ++i) {
@@ -99,12 +99,12 @@ INSTANTIATE_TEST_SUITE_P(Contract, CounterSampleTest, ::testing::ValuesIn(k_samp
     [](const ::testing::TestParamInfo<sample>& param) { return param.param.name; });
 
 TEST(CounterStateTest, FreshCounterIsEmpty) {
-    const streamwc::Counter counter;
+    const streamwc::counter counter;
     expect_counts(counter, {0, 0, 0});
 }
 
 TEST(CounterStateTest, CountsDescribeEachPrefix) {
-    streamwc::Counter counter;
+    streamwc::counter counter;
 
     counter.consume("ab");
     expect_counts(counter, {0, 1, 2});
@@ -132,8 +132,8 @@ TEST(CounterStateTest, CountsDescribeEachPrefix) {
 }
 
 TEST(CounterStateTest, CountersAreIndependent) {
-    streamwc::Counter a;
-    streamwc::Counter b;
+    streamwc::counter a;
+    streamwc::counter b;
 
     a.consume("hello");
     b.consume("\n\n");
@@ -149,7 +149,7 @@ TEST(CounterStateTest, LongWordAcrossManyChunks) {
     constexpr std::size_t repetitions = 1024;
     const std::string chunk(chunk_size, 'a');
 
-    streamwc::Counter counter;
+    streamwc::counter counter;
 
     for (std::size_t i = 0; i < repetitions; ++i) {
         counter.consume(chunk);
@@ -183,11 +183,11 @@ TEST(CounterStateTest, RandomChunkBoundaries) {
         // Compare whole-input processing with many different chunk boundaries.
         // The CLI differential test separately checks correctness against GNU
         // wc.
-        streamwc::Counter whole;
+        streamwc::counter whole;
         whole.consume(input);
         const auto expected = whole.counts();
 
-        streamwc::Counter chunked;
+        streamwc::counter chunked;
         const std::string_view view(input);
 
         for (std::size_t offset = 0; offset < view.size();) {

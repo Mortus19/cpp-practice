@@ -1,20 +1,19 @@
-#include "Counter.h"
+#include "counter.h"
+#include "reader.h"
 
 #include <iostream>
 
 int main(int argc, char** argv) {
-    streamwc::Counter counter;
-    const int64_t max_buffer_size = 1024 * 1024;
-    char buffer[max_buffer_size];
-    while (true) {
-        std::cin.read(buffer, max_buffer_size);
-        int64_t size = std::cin.gcount();
-        if (size == 0) {
-            break;
-        }
-        std::string_view data(buffer, size);
-        counter.consume(data);
+    std::ios::sync_with_stdio(false);
+    try {
+        streamwc::reader rdr(argc, argv);
+        std::cout << rdr;
+    } catch (const std::runtime_error& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    } catch (const std::invalid_argument& e) {
+        std::cerr << e.what() << '\n';
+        return 2;
     }
-    std::cout << counter;
     return 0;
 }

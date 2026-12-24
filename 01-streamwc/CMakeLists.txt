@@ -1,4 +1,4 @@
-add_library(streamwcLib STATIC src/Counter.cpp)
+add_library(streamwcLib STATIC src/counter.cpp src/reader.cpp)
 target_include_directories(streamwcLib PUBLIC include)
 
 add_executable(demo_streamwc src/main.cpp)
