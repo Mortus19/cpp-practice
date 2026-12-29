@@ -10,3 +10,4 @@ enable_testing()
 
 add_subdirectory(00-setup)
 add_subdirectory(01-streamwc)
+add_subdirectory(02-ring-buffer)

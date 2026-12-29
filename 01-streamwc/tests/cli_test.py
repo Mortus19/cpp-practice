@@ -105,6 +105,7 @@ class CliTest(unittest.TestCase):
             file.write_bytes(b"abc\n")
 
             cases = (
+                ("",),
                 ("-x",),
                 ("--unknown",),
                 ("-lw",),
